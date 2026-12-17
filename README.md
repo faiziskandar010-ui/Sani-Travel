@@ -20,4 +20,4 @@ Open `index.html` in a browser.
 - Packages, destinations and prices: the `P` list near the top of `app.js` (places and coordinates are in the `C` object).
 - WhatsApp number: search for `60000000000` in `app.js`.
 - Email, address and footer text: `index.html`.
-- Hover card pictures are simple illustrations. Real photos can replace them.
+- Hover card photos: put your own photo at `assets/places/<place>.jpg` (lowercase, spaces become dashes, e.g. `assets/places/kuala-lumpur.jpg`) and it is used first. Otherwise the landmark photo is fetched live from Wikipedia (needs internet). If neither works, a small illustration shows.
