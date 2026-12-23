@@ -1,45 +1,36 @@
-document.getElementById('go').addEventListener('click',function(){
-var g=function(i){return document.getElementById(i).value};
-var m='Hi Sani Travel, I’m '+(g('n')||'(name)')+'. I’d like a quote for '+g('d')+' on '+(g('t')||'(date)')+' for '+g('p')+' traveller(s).';
-window.open('https://wa.me/60000000000?text='+encodeURIComponent(m),'_blank');
-});
+/* Sani Travel v2 - 3D globe. Config: set WA to the real WhatsApp number (digits only, with country code). */
+var WA='60000000000';
 (function(){
 var O='Kuala Lumpur';
 var C={'Kuala Lumpur':[101.69,3.14],'Paris':[2.35,48.86],'Zurich':[8.54,47.38],'Interlaken':[7.86,46.69],'Rome':[12.5,41.9],'Florence':[11.26,43.77],'Venice':[12.33,45.44],'Barcelona':[2.17,41.39],'Madrid':[-3.7,40.42],'Istanbul':[28.98,41.01],'Cappadocia':[34.83,38.64],'London':[-0.13,51.51],'Edinburgh':[-3.19,55.95],'Tokyo':[139.69,35.68],'Kyoto':[135.77,35.01],'Osaka':[135.5,34.69],'Seoul':[126.98,37.57],'Jeju':[126.53,33.5],'Bangkok':[100.5,13.75],'Phuket':[98.39,7.88],'Bali':[115.19,-8.41],'Dubai':[55.27,25.2],'Abu Dhabi':[54.37,24.45],'Maldives':[73.51,4.18],'New York':[-74,40.71],'Washington DC':[-77.04,38.9],'Sydney':[151.21,-33.87],'Melbourne':[144.96,-37.81],'Makkah':[39.83,21.42],'Madinah':[39.61,24.47],'Penang':[100.33,5.41],'Langkawi':[99.8,6.35],'Santorini':[25.43,36.39],'Mykonos':[25.33,37.45]};
 var P=[
-{n:'Tokyo & Kyoto Highlights',d:'7 days · flights + 6 nights hotel',p:'From RM 6,300',pl:['Tokyo','Kyoto','Osaka'],t:['Asia','East Asia','Japan'],f:1},
-{n:'Paris & Swiss Alps',d:'9 days · flights + 8 nights hotel',p:'From RM 8,900',pl:['Paris','Zurich','Interlaken'],t:['Europe','France','Switzerland'],f:1},
-{n:'Bali Retreat',d:'5 days · flights + 4 nights villa',p:'From RM 1,699',pl:['Bali'],t:['Asia','Southeast Asia','Indonesia','Islands'],f:1},
-{n:'Dubai & Abu Dhabi',d:'5 days · flights + 4 nights hotel',p:'From RM 3,400',pl:['Dubai','Abu Dhabi'],t:['Middle East','Asia','UAE'],f:1},
-{n:'Italy Classic',d:'8 days · flights + 7 nights hotel',p:'From RM 7,800',pl:['Rome','Florence','Venice'],t:['Europe','Italy']},
-{n:'Barcelona & Madrid',d:'7 days · flights + 6 nights hotel',p:'From RM 6,900',pl:['Barcelona','Madrid'],t:['Europe','Spain']},
-{n:'Istanbul & Cappadocia',d:'7 days · flights + 6 nights stay',p:'From RM 5,200',pl:['Istanbul','Cappadocia'],t:['Europe','Asia','Turkey']},
-{n:'London & Edinburgh',d:'8 days · flights + 7 nights hotel',p:'From RM 8,200',pl:['London','Edinburgh'],t:['Europe','UK','United Kingdom']},
-{n:'Seoul & Jeju',d:'6 days · flights + 5 nights hotel',p:'From RM 4,500',pl:['Seoul','Jeju'],t:['Asia','East Asia','South Korea','Islands']},
-{n:'Bangkok & Phuket',d:'5 days · flights + 4 nights hotel',p:'From RM 1,899',pl:['Bangkok','Phuket'],t:['Asia','Southeast Asia','Thailand','Islands']},
-{n:'Maldives Escape',d:'4 days · flights + 3 nights resort',p:'From RM 4,900',pl:['Maldives'],t:['Asia','Indian Ocean','Islands']},
-{n:'New York & Washington DC',d:'8 days · flights + 7 nights hotel',p:'From RM 9,800',pl:['New York','Washington DC'],t:['North America','USA','United States']},
-{n:'Sydney & Melbourne',d:'8 days · flights + 7 nights hotel',p:'From RM 7,400',pl:['Sydney','Melbourne'],t:['Oceania','Australia']},
-{n:'Umrah Package',d:'10 days · flights + hotel near the Haram',p:'From RM 9,500',pl:['Makkah','Madinah'],t:['Middle East','Saudi Arabia']},
-{n:'Penang Food Weekend',d:'3 days · coach + 2 nights hotel',p:'From RM 399',pl:['Penang'],t:['Malaysia','Asia','Southeast Asia','Islands']},
-{n:'Langkawi Island Escape',d:'4 days · coach + ferry + stay',p:'From RM 899',pl:['Langkawi'],t:['Malaysia','Asia','Southeast Asia','Islands']},
-{n:'Greek Islands',d:'7 days · flights + 6 nights stay',p:'From RM 7,200',pl:['Santorini','Mykonos'],t:['Europe','Greece','Islands']}
+{n:'Tokyo & Kyoto Highlights',d:'7 days · flights + 6 nights hotel',p:'From RM 6,300',m:'Sorotan Tokyo & Kyoto',dm:'7 hari · penerbangan + hotel 6 malam',pl:['Tokyo','Kyoto','Osaka'],t:['Asia','East Asia','Japan'],f:1},
+{n:'Paris & Swiss Alps',d:'9 days · flights + 8 nights hotel',p:'From RM 8,900',m:'Paris & Alps Switzerland',dm:'9 hari · penerbangan + hotel 8 malam',pl:['Paris','Zurich','Interlaken'],t:['Europe','France','Switzerland'],f:1},
+{n:'Bali Retreat',d:'5 days · flights + 4 nights villa',p:'From RM 1,699',m:'Percutian Santai Bali',dm:'5 hari · penerbangan + vila 4 malam',pl:['Bali'],t:['Asia','Southeast Asia','Indonesia','Islands'],f:1},
+{n:'Dubai & Abu Dhabi',d:'5 days · flights + 4 nights hotel',p:'From RM 3,400',m:'Dubai & Abu Dhabi',dm:'5 hari · penerbangan + hotel 4 malam',pl:['Dubai','Abu Dhabi'],t:['Middle East','Asia','UAE'],f:1},
+{n:'Italy Classic',d:'8 days · flights + 7 nights hotel',p:'From RM 7,800',m:'Itali Klasik',dm:'8 hari · penerbangan + hotel 7 malam',pl:['Rome','Florence','Venice'],t:['Europe','Italy']},
+{n:'Barcelona & Madrid',d:'7 days · flights + 6 nights hotel',p:'From RM 6,900',m:'Barcelona & Madrid',dm:'7 hari · penerbangan + hotel 6 malam',pl:['Barcelona','Madrid'],t:['Europe','Spain']},
+{n:'Istanbul & Cappadocia',d:'7 days · flights + 6 nights stay',p:'From RM 5,200',m:'Istanbul & Cappadocia',dm:'7 hari · penerbangan + penginapan 6 malam',pl:['Istanbul','Cappadocia'],t:['Europe','Asia','Turkey']},
+{n:'London & Edinburgh',d:'8 days · flights + 7 nights hotel',p:'From RM 8,200',m:'London & Edinburgh',dm:'8 hari · penerbangan + hotel 7 malam',pl:['London','Edinburgh'],t:['Europe','UK','United Kingdom']},
+{n:'Seoul & Jeju',d:'6 days · flights + 5 nights hotel',p:'From RM 4,500',m:'Seoul & Jeju',dm:'6 hari · penerbangan + hotel 5 malam',pl:['Seoul','Jeju'],t:['Asia','East Asia','South Korea','Islands']},
+{n:'Bangkok & Phuket',d:'5 days · flights + 4 nights hotel',p:'From RM 1,899',m:'Bangkok & Phuket',dm:'5 hari · penerbangan + hotel 4 malam',pl:['Bangkok','Phuket'],t:['Asia','Southeast Asia','Thailand','Islands']},
+{n:'Maldives Escape',d:'4 days · flights + 3 nights resort',p:'From RM 4,900',m:'Percutian Maldives',dm:'4 hari · penerbangan + resort 3 malam',pl:['Maldives'],t:['Asia','Indian Ocean','Islands']},
+{n:'New York & Washington DC',d:'8 days · flights + 7 nights hotel',p:'From RM 9,800',m:'New York & Washington DC',dm:'8 hari · penerbangan + hotel 7 malam',pl:['New York','Washington DC'],t:['North America','USA','United States']},
+{n:'Sydney & Melbourne',d:'8 days · flights + 7 nights hotel',p:'From RM 7,400',m:'Sydney & Melbourne',dm:'8 hari · penerbangan + hotel 7 malam',pl:['Sydney','Melbourne'],t:['Oceania','Australia']},
+{n:'Umrah Package',d:'10 days · flights + hotel near the Haram',p:'From RM 9,500',m:'Pakej Umrah',dm:'10 hari · penerbangan + hotel berhampiran Masjidil Haram',pl:['Makkah','Madinah'],t:['Middle East','Saudi Arabia']},
+{n:'Penang Food Weekend',d:'3 days · coach + 2 nights hotel',p:'From RM 399',m:'Hujung Minggu Makanan Pulau Pinang',dm:'3 hari · bas + hotel 2 malam',pl:['Penang'],t:['Malaysia','Asia','Southeast Asia','Islands']},
+{n:'Langkawi Island Escape',d:'4 days · coach + ferry + stay',p:'From RM 899',m:'Percutian Pulau Langkawi',dm:'4 hari · bas + feri + penginapan',pl:['Langkawi'],t:['Malaysia','Asia','Southeast Asia','Islands']},
+{n:'Greek Islands',d:'7 days · flights + 6 nights stay',p:'From RM 7,200',m:'Pulau-pulau Greece',dm:'7 hari · penerbangan + penginapan 6 malam',pl:['Santorini','Mykonos'],t:['Europe','Greece','Islands']}
 ];
-var NS='http://www.w3.org/2000/svg';
-function X(c){return [(c[0]+180)/360*1000,(72-c[1])/120*333]}
-function sv(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e}
-function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+
+var lang='en',TR={'Islands':'Pulau','Europe':'Eropah','Middle East':'Timur Tengah','Southeast Asia':'Asia Tenggara','East Asia':'Asia Timur','North America':'Amerika Utara','Indian Ocean':'Lautan Hindi','France':'Perancis','Italy':'Itali','Spain':'Sepanyol','Turkey':'Turki','Japan':'Jepun','South Korea':'Korea Selatan','United States':'Amerika Syarikat','Saudi Arabia':'Arab Saudi','Greece':'Yunani','Penang':'Pulau Pinang'};
+function L(x){return lang==='ms'?(TR[x]||x):x}
+function pn(k){return lang==='ms'?k.m:k.n}
+function pd(k){return lang==='ms'?k.dm:k.d}
+function pp(k){return lang==='ms'?k.p.replace('From','Daripada'):k.p}
 function ks(k){return k.pl.concat(k.t)}
-function hit(k,v){return ks(k).some(function(x){return x.toLowerCase().indexOf(v)>-1})}
-function card(k){var c=el('div','pkg');c.appendChild(el('h3',null,k.n));c.appendChild(el('small',null,k.d));c.appendChild(el('span',null,'Covers: '+k.pl.join(', ')));c.appendChild(el('b',null,k.p));return c}
-var all=[];P.forEach(function(k){ks(k).forEach(function(x){if(all.indexOf(x)<0)all.push(x)})});
-var ft=document.getElementById('feat');P.filter(function(k){return k.f}).forEach(function(k){ft.appendChild(card(k))});
-var pos={};Object.keys(C).forEach(function(k){pos[k]=X(C[k])});
-function arc(a,b){var dx=b[0]-a[0],dy=b[1]-a[1],d=Math.sqrt(dx*dx+dy*dy);return 'M'+a[0].toFixed(1)+','+a[1].toFixed(1)+' Q'+((a[0]+b[0])/2).toFixed(1)+','+((a[1]+b[1])/2-Math.max(10,d*.28)).toFixed(1)+' '+b[0].toFixed(1)+','+b[1].toFixed(1)}
-var arcsG=document.getElementById('arcs'),dotsG=document.getElementById('dots'),legs=[],dots={};
-P.forEach(function(k,i){var prev=O;k.pl.forEach(function(x){var p=sv('path',{d:arc(pos[prev],pos[x]),'class':'arc'});arcsG.appendChild(p);legs.push([i,p]);p.style.setProperty('--d',(1500+legs.length*45)+'ms');prev=x})});
-Object.keys(C).forEach(function(x){var g=sv('g',{'class':'dot',tabindex:'0','aria-label':x}),hc=sv('circle',{'class':'hit',cx:pos[x][0],cy:pos[x][1],r:11}),c=sv('circle',{cx:pos[x][0],cy:pos[x][1],r:3}),t=sv('text',{x:pos[x][0]+7,y:pos[x][1]-6});t.textContent=x;g.appendChild(hc);g.appendChild(c);g.appendChild(t);dotsG.appendChild(g);dots[x]={g:g,c:c,h:hc,t:t,on:x===O};
-g.addEventListener('pointerenter',function(){showTip(x,c)});g.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')hideTip()});g.addEventListener('focus',function(){showTip(x,c)});g.addEventListener('blur',hideTip)});
+function hit(k,v){return ks(k).some(function(x){return x.toLowerCase().indexOf(v)>-1||(TR[x]||'').toLowerCase().indexOf(v)>-1})}
+
 var TY={};
 ['London','New York','Washington DC','Sydney','Melbourne','Tokyo','Seoul','Bangkok','Dubai','Abu Dhabi','Madrid','Barcelona','Paris','Rome','Florence','Venice','Istanbul','Kuala Lumpur','Osaka','Zurich','Edinburgh','Penang'].forEach(function(x){TY[x]='city'});
 ['Bali','Phuket','Maldives','Langkawi','Jeju','Santorini','Mykonos'].forEach(function(x){TY[x]='beach'});
@@ -65,61 +56,185 @@ t.onload=function(){PH[x]=local;put(local)};t.onerror=function(){wiki(0)};t.src=
 function hideTip(){tip.className=''}
 function showTip(x,c){var pk=P.filter(function(k){return k.pl.indexOf(x)>-1})[0];
 tip.innerHTML='<div class="ph">'+art(TY[x]||'city')+'</div><div class="tb"><h4></h4><p></p></div>';tip.dataset.x=x;photo(x);
-tip.querySelector('h4').textContent=x;tip.querySelector('p').textContent=pk?pk.n+' \u00b7 '+pk.p:'Our home base';
+tip.querySelector('h4').textContent=L(x);tip.querySelector('p').textContent=pk?pn(pk)+' \u00b7 '+pp(pk):(lang==='ms'?'Pangkalan kami':'Our home base');
 var r=c.getBoundingClientRect(),l=Math.max(8,Math.min(window.innerWidth-248,r.left+r.width/2-120)),t=r.top-tip.offsetHeight-12;if(t<8)t=r.bottom+12;
 tip.style.left=l+'px';tip.style.top=t+'px';tip.className='show'}
 document.addEventListener('pointerdown',function(e){if(!e.target.closest||!e.target.closest('.dot'))hideTip()});
-var svgEl=document.getElementById('map'),vb=[0,0,1000,333],raf=0;
-function layout(){var s=vb[2]/1000;svgEl.style.setProperty('--s',s);Object.keys(dots).forEach(function(x){var d=dots[x];d.c.setAttribute('r',(d.on?5:3)*s);d.h.setAttribute('r',11*s);d.t.setAttribute('x',pos[x][0]+7*s);d.t.setAttribute('y',pos[x][1]-6*s)})}
-var firstZ=!window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-function zoomTo(t){hideTip();var D=firstZ?2400:800,dl=firstZ?500:0;firstZ=false;cancelAnimationFrame(raf);var f=vb.slice(),t0=null,rm=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-function step(ts){if(t0===null)t0=ts;var k=rm?1:Math.min(1,Math.max(0,(ts-t0-dl)/D));var e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;for(var i=0;i<4;i++)vb[i]=f[i]+(t[i]-f[i])*e;svgEl.setAttribute('viewBox',vb.join(' '));layout();if(k<1)raf=requestAnimationFrame(step)}
-raf=requestAnimationFrame(step)}
-function paint(m){var s={};s[O]=1;if(m)m.forEach(function(i){P[i].pl.forEach(function(x){s[x]=1})});
-legs.forEach(function(l){l[1].setAttribute('class','arc'+(m&&m.indexOf(l[0])>-1?' on':''))});
-Object.keys(dots).forEach(function(x){var on=!!s[x]&&(m||x===O);dots[x].on=on;dots[x].g.setAttribute('class','dot'+(on?' on':''))});
-var t=[0,0,1000,333];
-if(m&&m.length){var xs=[],ys=[];Object.keys(s).forEach(function(x){xs.push(pos[x][0]);ys.push(pos[x][1])});
-var x0=Math.min.apply(null,xs),x1=Math.max.apply(null,xs),y0=Math.min.apply(null,ys),y1=Math.max.apply(null,ys);
-var w=Math.max((x1-x0)*1.45,150),hh=(y1-y0)*1.8+36;w=Math.min(1000,Math.max(w,hh*3.003));hh=w*.333;
-var cx=(x0+x1)/2,cy=(y0+y1)/2-hh*.04;t=[Math.max(0,Math.min(1000-w,cx-w/2)),Math.max(0,Math.min(333-hh,cy-hh/2)),w,hh]}
-zoomTo(t)}
-var q=document.getElementById('q'),sug=document.getElementById('sug'),res=document.getElementById('res'),act=-1;
-var heroEl=document.querySelector('.herobg');function sync(){heroEl.classList.toggle('picking',!sug.hidden)}
+
+function $(s,r){return (r||document).querySelector(s)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+var rm=window.matchMedia('(prefers-reduced-motion:reduce)').matches,mobile=window.matchMedia('(max-width:760px)').matches;
+var all=[];P.forEach(function(k){ks(k).forEach(function(x){if(all.indexOf(x)<0)all.push(x)})});
+var placeKeys=Object.keys(C),G={ready:false};
+function card(k){var c=el('div','pkg');c.appendChild(el('h3',null,pn(k)));c.appendChild(el('small',null,pd(k)));c.appendChild(el('span',null,(lang==='ms'?'Merangkumi: ':'Covers: ')+k.pl.map(L).join(', ')));var f=el('div','pf');f.appendChild(el('b',null,pp(k)));var b=el('button','pe',lang==='ms'?'Tanya':'Enquire');b.type='button';b.addEventListener('click',function(){enquire(pn(k))});f.appendChild(b);c.appendChild(f);return c}
+function enquire(name){$('#d').value=name;$('#enquire').scrollIntoView({behavior:rm?'auto':'smooth'});setTimeout(function(){($('#n').value?$('#cp'):$('#n')).focus({preventScroll:true})},600)}
+var feat=$('#feat');function renderFeat(){feat.textContent='';P.forEach(function(k){feat.appendChild(card(k))})}
+
+/* ---------- 3D globe ---------- */
+function makeEarth(W){
+var H=W/2,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d'),s=W/1440,p=new Path2D(LAND);
+var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#17527f');g.addColorStop(.5,'#1d77b5');g.addColorStop(1,'#17527f');x.fillStyle=g;x.fillRect(0,0,W,H);
+x.save();x.scale(s,s);
+var lg=x.createLinearGradient(0,0,0,720);[[0,'#eef3f0'],[.1,'#b9c9ae'],[.22,'#86a867'],[.34,'#c7b883'],[.46,'#6fa253'],[.52,'#4f9547'],[.6,'#9db36a'],[.68,'#cdb98a'],[.8,'#8aa866'],[.9,'#dfe8e1'],[1,'#f6f9f7']].forEach(function(a){lg.addColorStop(a[0],a[1])});
+[0,-1440].forEach(function(dx){x.save();x.translate(dx,0);x.fillStyle=lg;x.fill(p);x.save();x.clip(p);
+for(var i=0;i<(W>1500?7000:3000);i++){x.fillStyle=Math.random()<.5?'rgba(0,0,0,.05)':'rgba(255,255,255,.07)';x.fillRect(Math.random()*1500,Math.random()*720,2+Math.random()*3,1.2+Math.random()*2)}
+x.restore();x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=.9;x.stroke(p);x.restore()});
+x.restore();return c}
+function loadScript(u){return new Promise(function(ok,no){var s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+function initGlobe(){
+var wrap=$('#gwrap'),cv=$('#gcv'),renderer;
+try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:!mobile,alpha:true,powerPreference:'high-performance'})}catch(e){return null}
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,mobile?1.5:2));renderer.outputEncoding=THREE.sRGBEncoding;
+var V=THREE.Vector3,scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(36,1,.1,50),BASEZ=3.25;cam.position.set(0,0,BASEZ);
+var root=new THREE.Group(),tilt=new THREE.Group(),globe=new THREE.Group();scene.add(root);root.add(tilt);tilt.add(globe);
+var tex=new THREE.CanvasTexture(makeEarth(mobile?1024:2048));tex.encoding=THREE.sRGBEncoding;tex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+var earth=new THREE.Mesh(new THREE.SphereGeometry(1,mobile?48:72,mobile?32:48),new THREE.MeshPhongMaterial({map:tex,shininess:9,specular:0x222222}));globe.add(earth);
+root.add(new THREE.Mesh(new THREE.SphereGeometry(1.14,48,32),new THREE.ShaderMaterial({vertexShader:'varying vec3 vN;void main(){vN=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 vN;void main(){float i=pow(max(0.,.74-dot(vN,vec3(0.,0.,1.))),3.);gl_FragColor=vec4(1.,.80,.76,clamp(i*1.6,0.,1.));}',side:THREE.BackSide,transparent:true,depthWrite:false})));
+scene.add(new THREE.AmbientLight(0xffffff,.66));var dl=new THREE.DirectionalLight(0xffffff,.95);dl.position.set(-2,1.6,3);scene.add(dl);
+function v3(ll){var la=ll[1]*Math.PI/180,lo=ll[0]*Math.PI/180;return new V(Math.cos(la)*Math.cos(lo),Math.sin(la),-Math.cos(la)*Math.sin(lo))}
+var pts={},hitList=[earth],gd=new THREE.SphereGeometry(.011,10,10),gp=new THREE.SphereGeometry(.035,8,8),gr=new THREE.RingGeometry(.02,.027,40);
+placeKeys.forEach(function(n){var v=v3(C[n]),g=new THREE.Group();g.position.copy(v);g.quaternion.setFromUnitVectors(new V(0,0,1),v);
+var dot=new THREE.Mesh(gd,new THREE.MeshBasicMaterial({color:0x171717}));dot.position.z=.003;
+var ring=new THREE.Mesh(gr,new THREE.MeshBasicMaterial({color:0xD71920,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));ring.position.z=.002;ring.visible=false;
+var pick=new THREE.Mesh(gp,new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));pick.userData.n=n;
+g.add(dot,ring,pick);globe.add(g);hitList.push(pick);pts[n]={v:v,dot:dot,ring:ring,ph:Math.random()}});
+var labs={},labelOn={},hover=null;
+function lab(n){if(!labs[n]){var d=el('div','glabel',L(n));wrap.appendChild(d);labs[n]=d}return labs[n]}
+function setSel(names){Object.keys(pts).forEach(function(n){var s=names.indexOf(n)>-1||n===O,p=pts[n];p.dot.material.color.setHex(s?0xD71920:0x171717);p.dot.scale.setScalar(s?(n===O?1.6:1.9):1);p.ring.visible=s;p.sel=s})}
+function setLabels(names){labelOn={};labelOn[O]=1;names.forEach(function(n){labelOn[n]=1});Object.keys(labelOn).forEach(lab)}
+var routes=[];
+function clearRoutes(){routes.forEach(function(r){globe.remove(r.tube);globe.remove(r.plane);r.tube.geometry.dispose();r.tube.material.dispose()});routes=[]}
+function slerp(a,b,t,ang){var s=Math.sin(ang);if(s<1e-4)return a.clone();return a.clone().multiplyScalar(Math.sin((1-t)*ang)/s).add(b.clone().multiplyScalar(Math.sin(t*ang)/s))}
+function plane(){var m=new THREE.MeshBasicMaterial({color:0xffffff}),g=new THREE.Group(),b=new THREE.Mesh(new THREE.CylinderGeometry(.006,.004,.06,8),m);b.rotation.x=Math.PI/2;
+var w=new THREE.Mesh(new THREE.BoxGeometry(.065,.002,.017),m);w.position.z=-.004;var t=new THREE.Mesh(new THREE.BoxGeometry(.022,.002,.01),m);t.position.z=-.026;var f=new THREE.Mesh(new THREE.BoxGeometry(.002,.014,.01),new THREE.MeshBasicMaterial({color:0xD71920}));f.position.set(0,.007,-.026);
+g.add(b,w,t,f);g.scale.setScalar(1.25);return g}
+function addRoute(a,b){if(!pts[a]||!pts[b]||a===b)return;var va=pts[a].v,vb=pts[b].v,ang=Math.acos(clamp(va.dot(vb),-1,1)),lift=.04+.22*ang/Math.PI,N=64,cp=[];
+for(var i=0;i<=N;i++){var t=i/N;cp.push(slerp(va,vb,t,ang).multiplyScalar(1.006+lift*Math.sin(Math.PI*t)))}
+var curve=new THREE.CatmullRomCurve3(cp),tube=new THREE.Mesh(new THREE.TubeGeometry(curve,N,.0065,5,false),new THREE.MeshBasicMaterial({color:0xD71920})),pl=plane();
+tube.geometry.setDrawRange(0,0);pl.visible=false;globe.add(tube,pl);routes.push({tube:tube,total:tube.geometry.index.count,curve:curve,plane:pl,t0:performance.now()+(routes.length*120)})}
+function updRoutes(now){var X=new V(),Y=new V(),Z=new V();routes.forEach(function(r){var e=(now-r.t0)/1000;if(e<0)return;var d=clamp(e/1.2,0,1);r.tube.geometry.setDrawRange(0,Math.floor(r.total*d));
+if(e>.25){var t=((e-.25)/4.5)%1,p=r.curve.getPointAt(t),n=r.curve.getPointAt(Math.min(1,t+.01));Z.copy(n).sub(p).normalize();Y.copy(p).normalize();X.crossVectors(Y,Z).normalize();Y.crossVectors(Z,X).normalize();
+r.plane.position.copy(p);r.plane.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X,Y,Z));r.plane.visible=t<=d}})}
+var intro=false,drag=false,moved=0,lx=0,ly=0,vel={x:0,y:0},auto=!rm,hasSel=false,resumeT,px=0,py=0,vis=true;
+function angd(a,b){var d=(a-b)%(2*Math.PI);if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;return d}
+function tweenTo(ry,tx,z,d){vel.x=vel.y=0;auto=false;clearTimeout(resumeT);var y=globe.rotation.y+angd(ry,globe.rotation.y);
+if(window.gsap&&!rm){gsap.to(globe.rotation,{y:y,duration:d,ease:'power3.inOut',overwrite:true});gsap.to(tilt.rotation,{x:tx,duration:d,ease:'power3.inOut',overwrite:true});gsap.to(cam.position,{z:z,duration:d,ease:'power3.inOut',overwrite:true})}else{globe.rotation.y=y;tilt.rotation.x=tx;cam.position.z=z}}
+function focusNames(names,zmin){var c=new V(),vs=names.map(function(n){return pts[n].v});vs.forEach(function(v){c.add(v)});if(c.lengthSq()<1e-6)return;c.normalize();var sp=0;vs.forEach(function(v){sp=Math.max(sp,Math.acos(clamp(c.dot(v),-1,1)))});
+tweenTo(-Math.atan2(c.x,c.z),clamp(Math.asin(c.y),-1.1,1.1),Math.min(3.6,(zmin||2.15)+sp*1.25),1.7)}
+function screenOf(n){var w=pts[n].v.clone().applyMatrix4(globe.matrixWorld),f=w.clone().normalize().dot(cam.position.clone().sub(w).normalize())>.12,p=w.project(cam);return{x:(p.x+1)/2*cv.clientWidth,y:(1-p.y)/2*cv.clientHeight,vis:f}}
+function tipAt(n){var p=screenOf(n);if(!p.vis)return;var r=cv.getBoundingClientRect(),X=r.left+p.x,Y=r.top+p.y;showTip(n,{getBoundingClientRect:function(){return{left:X,top:Y,right:X,bottom:Y,width:0,height:0}}})}
+var api={ready:true,onPick:null};
+api.select=function(names,pairs){hasSel=true;setSel(names);clearRoutes();setLabels(names.length<=6?names:[]);pairs.slice(0,12).forEach(function(p){addRoute(p[0],p[1])});if(names.length)focusNames(names,2.15);
+if(names.length===1){var n=names[0];setTimeout(function(){if(hasSel&&!drag&&labelOn[n])tipAt(n)},2000)}};
+api.route=function(a,b){hasSel=true;setSel([a,b]);clearRoutes();setLabels([a,b]);addRoute(a,b);var ang=Math.acos(clamp(pts[a].v.dot(pts[b].v),-1,1));focusNames([a,b],2.5+ang*.15)};
+api.reset=function(){hasSel=false;hideTip();setSel([]);clearRoutes();setLabels([]);tweenTo(globe.rotation.y,.3,BASEZ,1.4);resumeT=setTimeout(function(){auto=!rm},1600)};
+api.relabel=function(){Object.keys(labs).forEach(function(n){labs[n].textContent=L(n)})};
+var ray=new THREE.Raycaster(),mv=new THREE.Vector2();
+cv.addEventListener('pointerdown',function(e){drag=true;moved=0;lx=e.clientX;ly=e.clientY;vel.x=vel.y=0;if(window.gsap)gsap.killTweensOf([globe.rotation,tilt.rotation,cam.position]);auto=false;clearTimeout(resumeT);try{cv.setPointerCapture(e.pointerId)}catch(x){}cv.classList.add('grab');wrap.classList.add('used');hideTip()});
+cv.addEventListener('pointermove',function(e){if(drag){var dx=e.clientX-lx,dy=e.clientY-ly,k=cam.position.z/BASEZ;lx=e.clientX;ly=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);vel.x=dx*.0055*k;vel.y=dy*.0042*k;globe.rotation.y+=vel.x;tilt.rotation.x=clamp(tilt.rotation.x+vel.y,-1.1,1.1);return}
+if(e.pointerType!=='mouse')return;var r=cv.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(mv,cam);var h=ray.intersectObjects(hitList,false)[0],n=h&&h.object.userData.n?h.object.userData.n:null;
+if(n!==hover){hover=n;cv.style.cursor=n?'pointer':'';if(n){lab(n);tipAt(n)}else hideTip()}});
+cv.addEventListener('pointerup',function(){drag=false;cv.classList.remove('grab');if(moved<6&&hover&&api.onPick)api.onPick(hover);else if(!hasSel&&!rm){clearTimeout(resumeT);resumeT=setTimeout(function(){auto=true},2500)}});
+cv.addEventListener('pointercancel',function(){drag=false;cv.classList.remove('grab')});
+cv.addEventListener('pointerleave',function(){if(hover){hover=null;hideTip()}});
+window.addEventListener('pointermove',function(e){px=e.clientX/window.innerWidth-.5;py=e.clientY/window.innerHeight-.5},{passive:true});
+function size(){var w=wrap.clientWidth||1,h=wrap.clientHeight||1,mob=window.innerWidth<=900,gdT=mob?Math.min(w*.9,430):Math.min(h*.8,w*.62),cy=mob?78+Math.min(window.innerWidth*.96,450)/2:h*.47;
+renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=36;cam.updateProjectionMatrix();BASEZ=h/(gdT*Math.tan(18*Math.PI/180));root.position.y=(h/2-cy)/(gdT/2);
+wrap.style.setProperty('--gd',gdT+'px');wrap.style.setProperty('--gcy',cy+'px');if(!hasSel&&!intro)cam.position.z=BASEZ}
+if(window.ResizeObserver)new ResizeObserver(size).observe(wrap);else window.addEventListener('resize',size);size();
+if(window.IntersectionObserver)new IntersectionObserver(function(en){vis=en[0].isIntersecting}).observe(wrap);
+globe.rotation.y=2.94;tilt.rotation.x=.3;setSel([]);setLabels([]);
+if(window.gsap&&!rm){intro=true;cam.position.z=BASEZ*1.9;globe.rotation.y=1.2;gsap.to(cam.position,{z:BASEZ,duration:2.6,ease:'power3.out',onComplete:function(){intro=false;cam.position.z=BASEZ}});gsap.to(globe.rotation,{y:2.94,duration:2.8,ease:'power3.out'})}
+var last=0,first=true;
+function loop(t){requestAnimationFrame(loop);if(!vis||document.hidden)return;var dt=Math.min(.05,(t-last)/1000);last=t;
+if(drag){vel.x*=.8;vel.y*=.8}else if(Math.abs(vel.x)>1e-5||Math.abs(vel.y)>1e-5){globe.rotation.y+=vel.x;tilt.rotation.x=clamp(tilt.rotation.x+vel.y,-1.1,1.1);vel.x*=.95;vel.y*=.95}else if(auto){globe.rotation.y+=dt*.09}
+root.rotation.y+=((rm?0:px*.12)-root.rotation.y)*.05;root.rotation.x+=((rm?0:-py*.08)-root.rotation.x)*.05;
+var now=performance.now();Object.keys(pts).forEach(function(n){var p=pts[n];if(p.sel){var ph=((now/1000)*.8+p.ph)%1;p.ring.scale.setScalar(1+ph*1.9);p.ring.material.opacity=.75*(1-ph)}});
+updRoutes(now);scene.updateMatrixWorld();
+Object.keys(labs).forEach(function(n){var d=labs[n];if(!(labelOn[n]||hover===n)){d.style.display='none';return}var p=screenOf(n);if(!p.vis){d.style.display='none';return}d.style.display='block';d.style.transform='translate('+p.x.toFixed(1)+'px,'+p.y.toFixed(1)+'px) translate(-50%,-160%)'});
+renderer.render(scene,cam);if(first){first=false;$('#gload').classList.add('off');wrap.classList.add('on')}}
+requestAnimationFrame(loop);
+return api}
+function globeFail(){$('#gload').classList.add('off');$('#gfall').hidden=false}
+G.noop=true;
+Promise.all([loadScript('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'),loadScript('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js').catch(function(){})]).then(function(){var a=null;try{a=initGlobe()}catch(e){a=null}
+if(a){G=a;G.onPick=function(n){pickPlace(n)}}else globeFail()}).catch(globeFail);
+window.addEventListener('scroll',hideTip,{passive:true});
+
+/* ---------- search ---------- */
+var q=$('#q'),sug=$('#sug'),res=$('#res'),act=-1,tdeb;
+function exactKey(v){var f=null;all.forEach(function(x){if(L(x).toLowerCase()===v||x.toLowerCase()===v)f=x});return f}
+function matches(v){var mi=[];P.forEach(function(k,i){if(hit(k,v))mi.push(i)});return mi}
+function grid(mi){var g=el('div','pkgs');mi.forEach(function(i){g.appendChild(card(P[i]))});return g}
+function miss(tq){var ms=lang==='ms',b=el('div','miss');b.appendChild(el('p',null,ms?'Kami belum ada pakej tetap ke '+tq+'. Beritahu kami apa yang anda fikirkan dan kami akan cuba aturkan.':'We don\u2019t have a set trip to '+tq+' yet. Tell us what you have in mind and we\u2019ll try to arrange it.'));var a=el('a','btn',ms?'Minta pakej khas':'Ask for a custom trip');a.href='#enquire';b.appendChild(a);return b}
 function render(){
-var v=q.value.trim().toLowerCase();res.textContent='';sug.textContent='';act=-1;
-if(!v){sug.hidden=true;sync();q.setAttribute('aria-expanded','false');paint(null);return}
-var s=all.filter(function(x){return x.toLowerCase().indexOf(v)===0}).concat(all.filter(function(x){return x.toLowerCase().indexOf(v)>0})).slice(0,6);
-s.forEach(function(x){var li=el('li',null,x);li.setAttribute('role','option');var c=P.filter(function(k){return ks(k).indexOf(x)>-1}).length;li.appendChild(el('small',null,c+(c>1?' trips':' trip')));li.addEventListener('mousedown',function(e){e.preventDefault();pick(x)});sug.appendChild(li)});
-sug.hidden=!s.length;sync();q.setAttribute('aria-expanded',String(!sug.hidden));
-var mi=[];P.forEach(function(k,i){if(hit(k,v))mi.push(i)});paint(mi);
-if(mi.length){res.appendChild(el('p','cnt',mi.length+(mi.length>1?' trips match':' trip matches')+' \u201c'+q.value.trim()+'\u201d'));
-var g=el('div','pkgs');mi.forEach(function(i){g.appendChild(card(P[i]))});res.appendChild(g)}
-else{var b=el('div','miss');b.appendChild(el('p',null,'We don\u2019t have a set trip to \u201c'+q.value.trim()+'\u201d yet. Tell us what you have in mind and we\u2019ll try to arrange it.'));var a=el('a','btn','Ask for a custom trip');a.href='#enquire';b.appendChild(a);res.appendChild(b)}
-}
-function pick(x){q.value=x;render();sug.hidden=true;sync();q.setAttribute('aria-expanded','false')}
-q.addEventListener('input',render);
+var v=q.value.trim().toLowerCase(),ms=lang==='ms';res.textContent='';sug.textContent='';act=-1;
+if(!v){sug.hidden=true;q.setAttribute('aria-expanded','false');return []}
+function pos(x){var a=x.toLowerCase().indexOf(v),b=(TR[x]||'').toLowerCase().indexOf(v);a=a<0?99:a;b=b<0?99:b;return Math.min(a,b)}
+var s=all.filter(function(x){return pos(x)===0}).concat(all.filter(function(x){var p=pos(x);return p>0&&p<99})).slice(0,6);
+s.forEach(function(x){var li=el('li',null,L(x));li.dataset.k=x;li.setAttribute('role','option');var c=P.filter(function(k){return ks(k).indexOf(x)>-1}).length;li.appendChild(el('small',null,c+(ms?' pakej':(c>1?' trips':' trip'))));li.addEventListener('mousedown',function(e){e.preventDefault();pick(x)});sug.appendChild(li)});
+sug.hidden=!s.length;q.setAttribute('aria-expanded',String(!sug.hidden));
+var mi=matches(v),tq='\u201c'+q.value.trim()+'\u201d';
+if(mi.length){res.appendChild(el('p','cnt',ms?mi.length+' pakej sepadan dengan '+tq:mi.length+(mi.length>1?' trips match ':' trip matches ')+tq));res.appendChild(grid(mi))}else res.appendChild(miss(tq));
+return mi}
+function apply(mi,key){if(!G.ready)return;if(!mi.length){G.reset();return}
+var names=[],pairs=[];
+if(key&&C[key]&&key!==O){names=[key];pairs=[[O,key]]}
+else mi.forEach(function(i){P[i].pl.forEach(function(x){if(names.indexOf(x)<0)names.push(x)});var f=P[i].pl[0];if(!pairs.some(function(p){return p[1]===f}))pairs.push([O,f])});
+G.select(names,pairs)}
+function pick(x){q.value=L(x);var mi=render();sug.hidden=true;q.setAttribute('aria-expanded','false');apply(mi,x)}
+function pickPlace(n){pick(n)}
+q.addEventListener('input',function(){var mi=render();clearTimeout(tdeb);tdeb=setTimeout(function(){var v=q.value.trim().toLowerCase();if(!v){if(G.ready)G.reset();return}apply(mi,exactKey(v))},450)});
 q.addEventListener('focus',function(){if(q.value)render()});
-q.addEventListener('keydown',function(e){var li=sug.children;if(sug.hidden||!li.length)return;
-if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();act=(act+(e.key==='ArrowDown'?1:-1)+li.length)%li.length;for(var i=0;i<li.length;i++)li[i].className=i===act?'on':''}
-else if(e.key==='Enter'){e.preventDefault();pick(li[act<0?0:act].firstChild.textContent)}
-else if(e.key==='Escape'){sug.hidden=true;sync()}});
-q.addEventListener('blur',function(){sug.hidden=true;sync()});
+q.addEventListener('keydown',function(e){var li=sug.children;
+if(!sug.hidden&&li.length){if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();act=(act+(e.key==='ArrowDown'?1:-1)+li.length)%li.length;for(var i=0;i<li.length;i++)li[i].className=i===act?'on':'';return}
+if(e.key==='Enter'){e.preventDefault();pick(li[act<0?0:act].dataset.k);return}if(e.key==='Escape'){sug.hidden=true;return}}
+if(e.key==='Enter'){e.preventDefault();var v=q.value.trim().toLowerCase();if(v)apply(render(),exactKey(v));sug.hidden=true}});
+q.addEventListener('blur',function(){sug.hidden=true});
 document.querySelectorAll('.chips button').forEach(function(b){b.addEventListener('click',function(){pick(b.getAttribute('data-q'))})});
-if(firstZ){
-var land=document.getElementById('land'),cp=sv('clipPath',{id:'rv'}),rcl=sv('circle',{cx:pos[O][0],cy:pos[O][1],r:0});cp.appendChild(rcl);svgEl.insertBefore(cp,svgEl.firstChild);land.setAttribute('clip-path','url(#rv)');
-var g0=null;function grow(ts){if(g0===null)g0=ts;var k=Math.min(1,Math.max(0,(ts-g0-300)/2400)),e=1-Math.pow(1-k,3);rcl.setAttribute('r',e*1150);if(k<1)requestAnimationFrame(grow);else land.removeAttribute('clip-path')}
-requestAnimationFrame(grow);
-Object.keys(dots).forEach(function(x){var d=Math.hypot(pos[x][0]-pos[O][0],pos[x][1]-pos[O][1]),g=dots[x].g;g.style.opacity=0;setTimeout(function(){g.style.opacity=''},350+Math.min(1,d/700)*1700)});
-arcsG.setAttribute('class','intro');setTimeout(function(){arcsG.removeAttribute('class')},4600);q.addEventListener('input',function(){arcsG.removeAttribute('class')},{once:true});
-var iw=230,ih=iw*.333;vb=[pos[O][0]-iw/2,pos[O][1]-ih/2,iw,ih];svgEl.setAttribute('viewBox',vb.join(' '));layout();
-}
-paint(null);
+var expSec=$('#explore'),badge=$('#rbadge');
+new MutationObserver(function(){var c=res.querySelector('.cnt');expSec.hidden=!res.firstChild;badge.hidden=!c;if(c)badge.textContent=c.textContent+' \u2193'}).observe(res,{childList:true});
+var hdr=$('#hdr'),heroEl=$('#hero');function hs(){hdr.classList.toggle('solid',window.scrollY>heroEl.offsetHeight-110)}window.addEventListener('scroll',hs,{passive:true});hs();
+function fullReset(){q.value='';sug.hidden=true;res.textContent='';$('#rt').value='';if(G.ready)G.reset()}
+$('#greset').addEventListener('click',fullReset);
+
+/* ---------- route planner ---------- */
+function fillRoute(){var rf=$('#rf'),rt=$('#rt'),a=rf.value||O,b=rt.value||'',keys=placeKeys.slice().sort(function(x,y){return L(x).localeCompare(L(y))});rf.textContent='';rt.textContent='';
+keys.forEach(function(k){var o=el('option',null,L(k));o.value=k;rf.appendChild(o)});
+var d=el('option',null,I[lang].r_pick);d.value='';rt.appendChild(d);
+keys.filter(function(k){return k!==O}).forEach(function(k){var o=el('option',null,L(k));o.value=k;rt.appendChild(o)});rf.value=a;rt.value=b}
+function showRoute(a,b){q.value='';sug.hidden=true;var mi=[];P.forEach(function(k,i){if(k.pl.indexOf(b)>-1)mi.push(i)});res.textContent='';
+res.appendChild(el('p','cnt',L(a)+' \u2192 '+L(b)));res.appendChild(el('p','rnote',I[lang].note_r));
+if(mi.length)res.appendChild(grid(mi));else res.appendChild(miss('\u201c'+L(b)+'\u201d'));
+if(G.ready)G.route(a,b)}
+$('#rgo').addEventListener('click',function(){var a=$('#rf').value,b=$('#rt').value;if(!b||a===b){$('#rt').focus();return}showRoute(a,b)});
+
+/* ---------- enquiry (WhatsApp) ---------- */
+$('#go').addEventListener('click',function(){var g=function(i){return $('#'+i).value.trim()},ms=lang==='ms';
+if(!g('n')||!g('d')){$('#ferr').hidden=false;($('#n').value?$('#d'):$('#n')).focus();return}$('#ferr').hidden=true;
+var dt=[g('t1'),g('t2')].filter(Boolean).join(' - ')||'-',L1=ms?['Hai Sani Travel, saya ingin sebut harga.','Nama','Nombor telefon','Destinasi','Tarikh perjalanan','Bilangan pelancong','Bajet','Permintaan tambahan']:['Hi Sani Travel, I\u2019d like a quote.','Name','Contact number','Destination','Travel dates','Travellers','Budget','Additional requests'];
+var m=[L1[0],L1[1]+': '+g('n'),L1[2]+': '+(g('cp')||'-'),L1[3]+': '+g('d'),L1[4]+': '+dt,L1[5]+': '+(g('p')||'-'),L1[6]+': '+(g('b')||'-'),L1[7]+': '+(g('m')||'-')].join('\n');
+window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(m),'_blank')});
+
+/* ---------- language ---------- */
+var I={
+en:{h1:'The world is waiting.',hp:'Discover destinations, explore experiences and let us take care of your journey.',ph:'Search a destination, e.g. Langkawi or Bali',pop:'Popular:',n1:'Explore',n2:'Packages',n3:'Journey',n4:'Enquire',pl_h:'Plan a route',res_h:'Your results',ex_h:'Explore the world',ex_s:'Drag the globe, click a marker, or plan a route from anywhere on the map.',r_from:'From',r_to:'To',r_go:'Show route',r_pick:'Choose destination',reset:'Reset view',hint:'Drag to rotate',gfail:'The interactive globe is not available on this device. You can still search for packages.',note_r:'Routes are illustrative only. Flight schedules, airlines and prices are not shown.',pk_h:'Holiday packages',pk_s:'Sample packages for the draft. Real destinations, dates and prices come from Sani Travel.',j_h:'One booking, start to finish',j_s:'Because we are part of Sani Express, your coach to the airport and your whole trip are planned together.',s1h:'Tell us where',s1p:'Send your dates, group size and budget. We reply the same day.',s2h:'We price it all',s2p:'Flights, hotels, tours and coach transfers in one clear quote.',s3h:'Board and go',s3p:'Pay once, get your itinerary, and meet your coach at the terminal.',q_h:'Ask for a quote',q_s:'This opens WhatsApp with your details filled in.',l_n:'Your name',l_c:'Contact number',l_d:'Destination',l_t1:'Departure date',l_t2:'Return date',l_p:'Travellers',l_b:'Budget (RM)',l_m:'Additional requests',send:'Send on WhatsApp',ferr:'Please add your name and destination.',note:'Draft: replace the placeholder number with Sani Travel\u2019s real WhatsApp line.',foot:'Sani Travel Sdn Bhd, a subsidiary of Sani Express \u00b7 Placeholder address \u00b7 hello@sanitravel.example \u00b7 Draft concept, not the final site \u00b7 Destination photos from Wikipedia',map:'Interactive 3D globe of Sani Travel destinations',lang:'Tukar ke Bahasa Melayu',title:'Sani Travel \u2014 The world is waiting'},
+ms:{h1:'Dunia sedang menanti.',hp:'Terokai destinasi, nikmati pengalaman dan biar kami uruskan perjalanan anda.',ph:'Cari destinasi, cth. Langkawi atau Bali',pop:'Popular:',n1:'Teroka',n2:'Pakej',n3:'Perjalanan',n4:'Pertanyaan',pl_h:'Rancang laluan',res_h:'Keputusan anda',ex_h:'Teroka dunia',ex_s:'Seret glob, klik penanda, atau rancang laluan dari mana-mana lokasi di peta.',r_from:'Dari',r_to:'Ke',r_go:'Papar laluan',r_pick:'Pilih destinasi',reset:'Set semula',hint:'Seret untuk putar',gfail:'Glob interaktif tidak tersedia pada peranti ini. Anda masih boleh mencari pakej.',note_r:'Laluan hanyalah gambaran. Jadual penerbangan, syarikat penerbangan dan harga tidak dipaparkan.',pk_h:'Pakej percutian',pk_s:'Pakej contoh untuk draf ini. Destinasi, tarikh dan harga sebenar datang daripada Sani Travel.',j_h:'Satu tempahan, dari mula hingga akhir',j_s:'Kerana kami sebahagian daripada Sani Express, bas anda ke lapangan terbang dan seluruh perjalanan anda dirancang bersama.',s1h:'Beritahu kami ke mana',s1p:'Hantar tarikh, bilangan orang dan bajet anda. Kami balas pada hari yang sama.',s2h:'Kami kira semuanya',s2p:'Penerbangan, hotel, lawatan dan pemindahan bas dalam satu sebut harga yang jelas.',s3h:'Bayar dan berlepas',s3p:'Bayar sekali, terima jadual perjalanan anda, dan temui bas anda di terminal.',q_h:'Minta sebut harga',q_s:'Ini akan membuka WhatsApp dengan butiran anda sudah diisi.',l_n:'Nama anda',l_c:'Nombor telefon',l_d:'Destinasi',l_t1:'Tarikh bertolak',l_t2:'Tarikh pulang',l_p:'Pelancong',l_b:'Bajet (RM)',l_m:'Permintaan tambahan',send:'Hantar melalui WhatsApp',ferr:'Sila isi nama dan destinasi anda.',note:'Draf: gantikan nombor sementara dengan talian WhatsApp sebenar Sani Travel.',foot:'Sani Travel Sdn Bhd, anak syarikat Sani Express \u00b7 Alamat sementara \u00b7 hello@sanitravel.example \u00b7 Konsep draf, bukan laman akhir \u00b7 Gambar destinasi daripada Wikipedia',map:'Glob 3D interaktif destinasi Sani Travel',lang:'Switch to English',title:'Sani Travel \u2014 Dunia sedang menanti'}};
+function splitH1(t){var h=$('h1');h.setAttribute('aria-label',t);h.textContent='';var ws=t.split(' '),n=0;ws.forEach(function(w,wi){var s=el('span','wd');s.setAttribute('aria-hidden','true');w.split('').forEach(function(c){var e=el('span',c==='.'?'ch rd':'ch',c);e.style.setProperty('--i',n++);s.appendChild(e)});h.appendChild(s);if(wi<ws.length-1)h.appendChild(document.createTextNode(' '))})}
+function setLang(l){hideTip();var old=lang;lang=l;var D=I[l];document.documentElement.lang=l;document.title=D.title;
+document.querySelectorAll('[data-i]').forEach(function(e){var k=e.getAttribute('data-i');if(k!=='h1'&&D[k]!=null)e.textContent=D[k]});
+document.querySelectorAll('[data-p]').forEach(function(e){e.placeholder=D[e.getAttribute('data-p')]});
+q.setAttribute('aria-label',D.ph);$('#gcv').setAttribute('aria-label',D.map);
+var bt=$('#lang');bt.setAttribute('data-l',l);bt.setAttribute('aria-label',D.lang);bt.title=D.lang;
+document.querySelectorAll('.chips button').forEach(function(b){b.textContent=L(b.getAttribute('data-q'))});
+splitH1(D.h1);renderFeat();fillRoute();if(G.relabel)G.relabel();
+var cur=q.value.trim().toLowerCase();
+if(cur){var kk=null;all.forEach(function(x){var o=old==='ms'?(TR[x]||x):x;if(o.toLowerCase()===cur)kk=x});if(kk)q.value=L(kk);render();sug.hidden=true}
+try{localStorage.setItem('sani-lang',l)}catch(e){}}
+$('#lang').addEventListener('click',function(){setLang(lang==='en'?'ms':'en')});
+var saved=null;try{saved=localStorage.getItem('sani-lang')}catch(e){}
+renderFeat();fillRoute();
+if(saved==='ms')setLang('ms');else splitH1(I.en.h1);
+
 })();
-(function(){var h=document.querySelector('.hero h1');if(!h)return;var t=h.textContent,ws=t.split(' '),n=0;h.setAttribute('aria-label',t);h.textContent='';
-ws.forEach(function(w,wi){var s=document.createElement('span');s.className='wd';s.setAttribute('aria-hidden','true');w.split('').forEach(function(c){var e=document.createElement('span');e.className='ch';e.textContent=c;e.style.setProperty('--i',n++);s.appendChild(e)});h.appendChild(s);if(wi<ws.length-1)h.appendChild(document.createTextNode(' '))})})();
-(function(){var rm=window.matchMedia('(prefers-reduced-motion:reduce)').matches;if(rm)return;
-function card(e){return e.target.closest&&e.target.closest('.pkg')}
-document.addEventListener('pointermove',function(e){var c=card(e);if(!c||e.pointerType!=='mouse')return;var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
-c.style.setProperty('--rx',((.5-y)*8).toFixed(2)+'deg');c.style.setProperty('--ry',((x-.5)*10).toFixed(2)+'deg');c.style.setProperty('--mx',(x*100).toFixed(1)+'%');c.style.setProperty('--my',(y*100).toFixed(1)+'%')});
-document.addEventListener('pointerout',function(e){var c=card(e);if(c&&!c.contains(e.relatedTarget)){c.style.removeProperty('--rx');c.style.removeProperty('--ry')}})})();
