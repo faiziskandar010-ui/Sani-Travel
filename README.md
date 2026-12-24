@@ -1,23 +1,22 @@
-# Sani Travel website (draft)
+# Sani Travel website, v2 (3D globe)
 
-Static draft website for Sani Travel Sdn Bhd, a subsidiary of Sani Express. Plain HTML, CSS and JavaScript, with no build step.
+White, black and red redesign with an interactive 3D globe (Three.js + GSAP, loaded from cdnjs).
 
 ## Files
-- `index.html`: page structure and the world map outline
-- `style.css`: all styling
-- `app.js`: destination search, map zoom and routes, hover cards, WhatsApp enquiry
-- `assets/logo.png`: company logo
+- `index.html`: page structure (logo embedded)
+- `style.css`: styling
+- `land.js`: world outline used to paint the Earth texture
+- `app.js`: globe, search, flight routes, packages, English/Malay toggle, WhatsApp enquiry
+- `assets/logo.png`: logo copy
+- `assets/places/`: optional destination photos (e.g. `paris.jpg`, `kuala-lumpur.jpg`)
 
-## Run locally
-Open `index.html` in a browser.
-
-## Host free on GitHub Pages
-1. Push these files to a GitHub repository.
-2. Repository Settings > Pages > Deploy from a branch > `main` / root.
-3. The site appears at `https://<username>.github.io/<repo>/`.
+## Run / host
+Open `index.html` in a browser (needs internet for the 3D libraries and fonts), or push to GitHub Pages.
 
 ## Placeholders to replace
-- Packages, destinations and prices: the `P` list near the top of `app.js` (places and coordinates are in the `C` object).
-- WhatsApp number: search for `60000000000` in `app.js`.
-- Email, address and footer text: `index.html`.
-- Hover card photos: put your own photo at `assets/places/<place>.jpg` (lowercase, spaces become dashes, e.g. `assets/places/kuala-lumpur.jpg`) and it is used first. Otherwise the landmark photo is fetched live from Wikipedia (needs internet). If neither works, a small illustration shows.
+- WhatsApp number: `WA` at the top of `app.js`
+- Packages, prices, destinations and coordinates: `P` and `C` near the top of `app.js`
+- Email, address, footer: `index.html`
+
+## Not built yet
+Stage 2 (scroll-driven 3D Sani Express coach) and stage 3 (featured destinations, final footer) are still to do. The coach needs a real GLB model of the bus.

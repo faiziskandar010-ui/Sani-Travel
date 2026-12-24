@@ -64,6 +64,7 @@ document.addEventListener('pointerdown',function(e){if(!e.target.closest||!e.tar
 function $(s,r){return (r||document).querySelector(s)}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+var why='';
 var rm=window.matchMedia('(prefers-reduced-motion:reduce)').matches,mobile=window.matchMedia('(max-width:760px)').matches;
 var all=[];P.forEach(function(k){ks(k).forEach(function(x){if(all.indexOf(x)<0)all.push(x)})});
 var placeKeys=Object.keys(C),G={ready:false};
@@ -74,17 +75,17 @@ var feat=$('#feat');function renderFeat(){feat.textContent='';P.forEach(function
 /* ---------- 3D globe ---------- */
 function makeEarth(W){
 var H=W/2,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d'),s=W/1440,p=new Path2D(LAND);
-var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#17527f');g.addColorStop(.5,'#1d77b5');g.addColorStop(1,'#17527f');x.fillStyle=g;x.fillRect(0,0,W,H);
+var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#3d070c');g.addColorStop(.5,'#5e0b12');g.addColorStop(1,'#3d070c');x.fillStyle=g;x.fillRect(0,0,W,H);
 x.save();x.scale(s,s);
-var lg=x.createLinearGradient(0,0,0,720);[[0,'#eef3f0'],[.1,'#b9c9ae'],[.22,'#86a867'],[.34,'#c7b883'],[.46,'#6fa253'],[.52,'#4f9547'],[.6,'#9db36a'],[.68,'#cdb98a'],[.8,'#8aa866'],[.9,'#dfe8e1'],[1,'#f6f9f7']].forEach(function(a){lg.addColorStop(a[0],a[1])});
+var lg=x.createLinearGradient(0,0,0,720);[[0,'#f3e2ab'],[.12,'#e9cb7c'],[.3,'#dab65c'],[.5,'#cfa23f'],[.7,'#dab65c'],[.88,'#e9cb7c'],[1,'#f3e2ab']].forEach(function(a){lg.addColorStop(a[0],a[1])});
 [0,-1440].forEach(function(dx){x.save();x.translate(dx,0);x.fillStyle=lg;x.fill(p);x.save();x.clip(p);
 for(var i=0;i<(W>1500?7000:3000);i++){x.fillStyle=Math.random()<.5?'rgba(0,0,0,.05)':'rgba(255,255,255,.07)';x.fillRect(Math.random()*1500,Math.random()*720,2+Math.random()*3,1.2+Math.random()*2)}
-x.restore();x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=.9;x.stroke(p);x.restore()});
+x.restore();x.strokeStyle='rgba(255,243,205,.55)';x.lineWidth=.9;x.stroke(p);x.restore()});
 x.restore();return c}
 function loadScript(u){return new Promise(function(ok,no){var s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 function initGlobe(){
 var wrap=$('#gwrap'),cv=$('#gcv'),renderer;
-try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:!mobile,alpha:true,powerPreference:'high-performance'})}catch(e){return null}
+try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:!mobile,alpha:true,powerPreference:'high-performance'})}catch(e){why='WebGL: '+(e&&e.message);return null}
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,mobile?1.5:2));renderer.outputEncoding=THREE.sRGBEncoding;
 var V=THREE.Vector3,scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(36,1,.1,50),BASEZ=3.25;cam.position.set(0,0,BASEZ);
 var root=new THREE.Group(),tilt=new THREE.Group(),globe=new THREE.Group();scene.add(root);root.add(tilt);tilt.add(globe);
@@ -95,23 +96,23 @@ scene.add(new THREE.AmbientLight(0xffffff,.66));var dl=new THREE.DirectionalLigh
 function v3(ll){var la=ll[1]*Math.PI/180,lo=ll[0]*Math.PI/180;return new V(Math.cos(la)*Math.cos(lo),Math.sin(la),-Math.cos(la)*Math.sin(lo))}
 var pts={},hitList=[earth],gd=new THREE.SphereGeometry(.011,10,10),gp=new THREE.SphereGeometry(.035,8,8),gr=new THREE.RingGeometry(.02,.027,40);
 placeKeys.forEach(function(n){var v=v3(C[n]),g=new THREE.Group();g.position.copy(v);g.quaternion.setFromUnitVectors(new V(0,0,1),v);
-var dot=new THREE.Mesh(gd,new THREE.MeshBasicMaterial({color:0x171717}));dot.position.z=.003;
-var ring=new THREE.Mesh(gr,new THREE.MeshBasicMaterial({color:0xD71920,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));ring.position.z=.002;ring.visible=false;
+var dot=new THREE.Mesh(gd,new THREE.MeshBasicMaterial({color:0xFFF4DA}));dot.position.z=.003;
+var ring=new THREE.Mesh(gr,new THREE.MeshBasicMaterial({color:0xFFFFFF,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));ring.position.z=.002;ring.visible=false;
 var pick=new THREE.Mesh(gp,new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));pick.userData.n=n;
 g.add(dot,ring,pick);globe.add(g);hitList.push(pick);pts[n]={v:v,dot:dot,ring:ring,ph:Math.random()}});
 var labs={},labelOn={},hover=null;
 function lab(n){if(!labs[n]){var d=el('div','glabel',L(n));wrap.appendChild(d);labs[n]=d}return labs[n]}
-function setSel(names){Object.keys(pts).forEach(function(n){var s=names.indexOf(n)>-1||n===O,p=pts[n];p.dot.material.color.setHex(s?0xD71920:0x171717);p.dot.scale.setScalar(s?(n===O?1.6:1.9):1);p.ring.visible=s;p.sel=s})}
+function setSel(names){Object.keys(pts).forEach(function(n){var s=names.indexOf(n)>-1||n===O,p=pts[n];p.dot.material.color.setHex(s?0xD71920:0xFFF4DA);p.dot.scale.setScalar(s?(n===O?1.6:1.9):1);p.ring.visible=s;p.sel=s})}
 function setLabels(names){labelOn={};labelOn[O]=1;names.forEach(function(n){labelOn[n]=1});Object.keys(labelOn).forEach(lab)}
 var routes=[];
 function clearRoutes(){routes.forEach(function(r){globe.remove(r.tube);globe.remove(r.plane);r.tube.geometry.dispose();r.tube.material.dispose()});routes=[]}
 function slerp(a,b,t,ang){var s=Math.sin(ang);if(s<1e-4)return a.clone();return a.clone().multiplyScalar(Math.sin((1-t)*ang)/s).add(b.clone().multiplyScalar(Math.sin(t*ang)/s))}
-function plane(){var m=new THREE.MeshBasicMaterial({color:0xffffff}),g=new THREE.Group(),b=new THREE.Mesh(new THREE.CylinderGeometry(.006,.004,.06,8),m);b.rotation.x=Math.PI/2;
-var w=new THREE.Mesh(new THREE.BoxGeometry(.065,.002,.017),m);w.position.z=-.004;var t=new THREE.Mesh(new THREE.BoxGeometry(.022,.002,.01),m);t.position.z=-.026;var f=new THREE.Mesh(new THREE.BoxGeometry(.002,.014,.01),new THREE.MeshBasicMaterial({color:0xD71920}));f.position.set(0,.007,-.026);
+function plane(){var m=new THREE.MeshBasicMaterial({color:0xffffff}),g=new THREE.Group(),b=new THREE.Mesh(new THREE.CylinderGeometry(.006,.004,.06,8),new THREE.MeshBasicMaterial({color:0xD71920}));b.rotation.x=Math.PI/2;
+var w=new THREE.Mesh(new THREE.BoxGeometry(.065,.002,.017),m);w.position.z=-.004;var t=new THREE.Mesh(new THREE.BoxGeometry(.022,.002,.01),m);t.position.z=-.026;var f=new THREE.Mesh(new THREE.BoxGeometry(.002,.014,.01),new THREE.MeshBasicMaterial({color:0x171717}));f.position.set(0,.007,-.026);
 g.add(b,w,t,f);g.scale.setScalar(1.25);return g}
 function addRoute(a,b){if(!pts[a]||!pts[b]||a===b)return;var va=pts[a].v,vb=pts[b].v,ang=Math.acos(clamp(va.dot(vb),-1,1)),lift=.04+.22*ang/Math.PI,N=64,cp=[];
 for(var i=0;i<=N;i++){var t=i/N;cp.push(slerp(va,vb,t,ang).multiplyScalar(1.006+lift*Math.sin(Math.PI*t)))}
-var curve=new THREE.CatmullRomCurve3(cp),tube=new THREE.Mesh(new THREE.TubeGeometry(curve,N,.0065,5,false),new THREE.MeshBasicMaterial({color:0xD71920})),pl=plane();
+var curve=new THREE.CatmullRomCurve3(cp),tube=new THREE.Mesh(new THREE.TubeGeometry(curve,N,.0065,5,false),new THREE.MeshBasicMaterial({color:0xFFFFFF})),pl=plane();
 tube.geometry.setDrawRange(0,0);pl.visible=false;globe.add(tube,pl);routes.push({tube:tube,total:tube.geometry.index.count,curve:curve,plane:pl,t0:performance.now()+(routes.length*120)})}
 function updRoutes(now){var X=new V(),Y=new V(),Z=new V();routes.forEach(function(r){var e=(now-r.t0)/1000;if(e<0)return;var d=clamp(e/1.2,0,1);r.tube.geometry.setDrawRange(0,Math.floor(r.total*d));
 if(e>.25){var t=((e-.25)/4.5)%1,p=r.curve.getPointAt(t),n=r.curve.getPointAt(Math.min(1,t+.01));Z.copy(n).sub(p).normalize();Y.copy(p).normalize();X.crossVectors(Y,Z).normalize();Y.crossVectors(Z,X).normalize();
@@ -156,10 +157,30 @@ Object.keys(labs).forEach(function(n){var d=labs[n];if(!(labelOn[n]||hover===n))
 renderer.render(scene,cam);if(first){first=false;$('#gload').classList.add('off');wrap.classList.add('on')}}
 requestAnimationFrame(loop);
 return api}
-function globeFail(){$('#gload').classList.add('off');$('#gfall').hidden=false}
-G.noop=true;
-Promise.all([loadScript('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'),loadScript('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js').catch(function(){})]).then(function(){var a=null;try{a=initGlobe()}catch(e){a=null}
-if(a){G=a;G.onPick=function(n){pickPlace(n)}}else globeFail()}).catch(globeFail);
+function loadAny(urls){return urls.reduce(function(p,u){return p.catch(function(){return loadScript(u)})},Promise.reject())}
+function fallback2D(){var cv=$('#gcv'),wrap=$('#gwrap'),ctx=null;try{ctx=cv.getContext('2d')}catch(e){}if(!ctx)return;
+$('#hero').classList.add('fb');
+var tw=1024,th=512,td=makeEarth(tw).getContext('2d').getImageData(0,0,tw,th).data,N=mobile?280:360,off=document.createElement('canvas');off.width=off.height=N;
+var oc=off.getContext('2d'),img=oc.createImageData(N,N),px=img.data,ry=2.94,tx=.3,drag=false,lx=0,ly=0,last=0,dpr=Math.min(window.devicePixelRatio||1,2);
+cv.addEventListener('pointerdown',function(e){drag=true;lx=e.clientX;ly=e.clientY;try{cv.setPointerCapture(e.pointerId)}catch(x){}});
+cv.addEventListener('pointermove',function(e){if(!drag)return;ry+=(e.clientX-lx)*.006;tx=clamp(tx+(e.clientY-ly)*.004,-1.1,1.1);lx=e.clientX;ly=e.clientY});
+cv.addEventListener('pointerup',function(){drag=false});cv.addEventListener('pointercancel',function(){drag=false});
+function frame(t){requestAnimationFrame(frame);if(document.hidden||t-last<33)return;last=t;if(!drag&&!rm)ry+=.004;
+var w=cv.clientWidth||1,h=cv.clientHeight||1,mob=window.innerWidth<=900,gd=mob?Math.min(w*.9,430):Math.min(h*.8,w*.62),cy=mob?78+Math.min(window.innerWidth*.96,450)/2:h*.47;
+if(cv.width!==Math.round(w*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+wrap.style.setProperty('--gd',gd+'px');wrap.style.setProperty('--gcy',cy+'px');
+var cs=Math.cos(ry),sn=Math.sin(ry),ct=Math.cos(tx),st=Math.sin(tx),R=N/2;
+for(var y=0;y<N;y++)for(var x=0;x<N;x++){var nx=(x+.5-R)/R,ny=(R-y-.5)/R,r2=nx*nx+ny*ny,i=(y*N+x)*4;if(r2>1){px[i+3]=0;continue}
+var nz=Math.sqrt(1-r2),y1=ny*ct+nz*st,z1=-ny*st+nz*ct,gx=nx*cs-z1*sn,gz=nx*sn+z1*cs,lat=Math.asin(y1),lon=Math.atan2(-gz,gx),
+u=Math.min(tw-1,((lon+Math.PI)/(2*Math.PI)*tw)|0),v=Math.min(th-1,((Math.PI/2-lat)/Math.PI*th)|0),j=(v*tw+u)*4,sh=.45+.55*Math.max(0,-.45*nx+.4*ny+.8*nz);
+px[i]=td[j]*sh;px[i+1]=td[j+1]*sh;px[i+2]=td[j+2]*sh;px[i+3]=255}
+oc.putImageData(img,0,0);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+var g=ctx.createRadialGradient(w/2,cy,gd/2*.98,w/2,cy,gd/2*1.14);g.addColorStop(0,'rgba(255,205,195,.5)');g.addColorStop(1,'rgba(255,205,195,0)');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+ctx.drawImage(off,w/2-gd/2,cy-gd/2,gd,gd)}
+requestAnimationFrame(frame);wrap.classList.add('on')}
+function globeFail(r){$('#gload').classList.add('off');$('#gfall').hidden=false;$('#gwhy').textContent=r||why||'';try{console.warn('Globe fallback:',r||why)}catch(e){}fallback2D()}
+Promise.all([loadAny(['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js','https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js','https://unpkg.com/three@0.128.0/build/three.min.js']),loadAny(['https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js','https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js']).catch(function(){})]).then(function(){var a=null;try{a=initGlobe()}catch(e){why='init: '+(e&&e.message);a=null}
+if(a){G=a;G.onPick=function(n){pickPlace(n)}}else globeFail(why||'WebGL unavailable')}).catch(function(){globeFail('3D library could not be loaded')});
 window.addEventListener('scroll',hideTip,{passive:true});
 
 /* ---------- search ---------- */
@@ -219,8 +240,8 @@ window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(m),'_blank')});
 
 /* ---------- language ---------- */
 var I={
-en:{h1:'The world is waiting.',hp:'Discover destinations, explore experiences and let us take care of your journey.',ph:'Search a destination, e.g. Langkawi or Bali',pop:'Popular:',n1:'Explore',n2:'Packages',n3:'Journey',n4:'Enquire',pl_h:'Plan a route',res_h:'Your results',ex_h:'Explore the world',ex_s:'Drag the globe, click a marker, or plan a route from anywhere on the map.',r_from:'From',r_to:'To',r_go:'Show route',r_pick:'Choose destination',reset:'Reset view',hint:'Drag to rotate',gfail:'The interactive globe is not available on this device. You can still search for packages.',note_r:'Routes are illustrative only. Flight schedules, airlines and prices are not shown.',pk_h:'Holiday packages',pk_s:'Sample packages for the draft. Real destinations, dates and prices come from Sani Travel.',j_h:'One booking, start to finish',j_s:'Because we are part of Sani Express, your coach to the airport and your whole trip are planned together.',s1h:'Tell us where',s1p:'Send your dates, group size and budget. We reply the same day.',s2h:'We price it all',s2p:'Flights, hotels, tours and coach transfers in one clear quote.',s3h:'Board and go',s3p:'Pay once, get your itinerary, and meet your coach at the terminal.',q_h:'Ask for a quote',q_s:'This opens WhatsApp with your details filled in.',l_n:'Your name',l_c:'Contact number',l_d:'Destination',l_t1:'Departure date',l_t2:'Return date',l_p:'Travellers',l_b:'Budget (RM)',l_m:'Additional requests',send:'Send on WhatsApp',ferr:'Please add your name and destination.',note:'Draft: replace the placeholder number with Sani Travel\u2019s real WhatsApp line.',foot:'Sani Travel Sdn Bhd, a subsidiary of Sani Express \u00b7 Placeholder address \u00b7 hello@sanitravel.example \u00b7 Draft concept, not the final site \u00b7 Destination photos from Wikipedia',map:'Interactive 3D globe of Sani Travel destinations',lang:'Tukar ke Bahasa Melayu',title:'Sani Travel \u2014 The world is waiting'},
-ms:{h1:'Dunia sedang menanti.',hp:'Terokai destinasi, nikmati pengalaman dan biar kami uruskan perjalanan anda.',ph:'Cari destinasi, cth. Langkawi atau Bali',pop:'Popular:',n1:'Teroka',n2:'Pakej',n3:'Perjalanan',n4:'Pertanyaan',pl_h:'Rancang laluan',res_h:'Keputusan anda',ex_h:'Teroka dunia',ex_s:'Seret glob, klik penanda, atau rancang laluan dari mana-mana lokasi di peta.',r_from:'Dari',r_to:'Ke',r_go:'Papar laluan',r_pick:'Pilih destinasi',reset:'Set semula',hint:'Seret untuk putar',gfail:'Glob interaktif tidak tersedia pada peranti ini. Anda masih boleh mencari pakej.',note_r:'Laluan hanyalah gambaran. Jadual penerbangan, syarikat penerbangan dan harga tidak dipaparkan.',pk_h:'Pakej percutian',pk_s:'Pakej contoh untuk draf ini. Destinasi, tarikh dan harga sebenar datang daripada Sani Travel.',j_h:'Satu tempahan, dari mula hingga akhir',j_s:'Kerana kami sebahagian daripada Sani Express, bas anda ke lapangan terbang dan seluruh perjalanan anda dirancang bersama.',s1h:'Beritahu kami ke mana',s1p:'Hantar tarikh, bilangan orang dan bajet anda. Kami balas pada hari yang sama.',s2h:'Kami kira semuanya',s2p:'Penerbangan, hotel, lawatan dan pemindahan bas dalam satu sebut harga yang jelas.',s3h:'Bayar dan berlepas',s3p:'Bayar sekali, terima jadual perjalanan anda, dan temui bas anda di terminal.',q_h:'Minta sebut harga',q_s:'Ini akan membuka WhatsApp dengan butiran anda sudah diisi.',l_n:'Nama anda',l_c:'Nombor telefon',l_d:'Destinasi',l_t1:'Tarikh bertolak',l_t2:'Tarikh pulang',l_p:'Pelancong',l_b:'Bajet (RM)',l_m:'Permintaan tambahan',send:'Hantar melalui WhatsApp',ferr:'Sila isi nama dan destinasi anda.',note:'Draf: gantikan nombor sementara dengan talian WhatsApp sebenar Sani Travel.',foot:'Sani Travel Sdn Bhd, anak syarikat Sani Express \u00b7 Alamat sementara \u00b7 hello@sanitravel.example \u00b7 Konsep draf, bukan laman akhir \u00b7 Gambar destinasi daripada Wikipedia',map:'Glob 3D interaktif destinasi Sani Travel',lang:'Switch to English',title:'Sani Travel \u2014 Dunia sedang menanti'}};
+en:{h1:'The world is waiting.',hp:'Discover destinations, explore experiences and let us take care of your journey.',ph:'Search a destination, e.g. Langkawi or Bali',pop:'Popular:',n1:'Explore',n2:'Packages',n3:'Journey',n4:'Enquire',pl_h:'Plan a route',res_h:'Your results',ex_h:'Explore the world',ex_s:'Drag the globe, click a marker, or plan a route from anywhere on the map.',r_from:'From',r_to:'To',r_go:'Show route',r_pick:'Choose destination',reset:'Reset view',hint:'Drag to rotate',gfail:'Showing a simplified globe because 3D is not available on this device. Search and packages still work.',note_r:'Routes are illustrative only. Flight schedules, airlines and prices are not shown.',pk_h:'Holiday packages',pk_s:'Sample packages for the draft. Real destinations, dates and prices come from Sani Travel.',j_h:'One booking, start to finish',j_s:'Because we are part of Sani Express, your coach to the airport and your whole trip are planned together.',s1h:'Tell us where',s1p:'Send your dates, group size and budget. We reply the same day.',s2h:'We price it all',s2p:'Flights, hotels, tours and coach transfers in one clear quote.',s3h:'Board and go',s3p:'Pay once, get your itinerary, and meet your coach at the terminal.',q_h:'Ask for a quote',q_s:'This opens WhatsApp with your details filled in.',l_n:'Your name',l_c:'Contact number',l_d:'Destination',l_t1:'Departure date',l_t2:'Return date',l_p:'Travellers',l_b:'Budget (RM)',l_m:'Additional requests',send:'Send on WhatsApp',ferr:'Please add your name and destination.',note:'Draft: replace the placeholder number with Sani Travel\u2019s real WhatsApp line.',foot:'Sani Travel Sdn Bhd, a subsidiary of Sani Express \u00b7 Placeholder address \u00b7 hello@sanitravel.example \u00b7 Draft concept, not the final site \u00b7 Destination photos from Wikipedia',map:'Interactive 3D globe of Sani Travel destinations',lang:'Tukar ke Bahasa Melayu',title:'Sani Travel \u2014 The world is waiting'},
+ms:{h1:'Dunia sedang menanti.',hp:'Terokai destinasi, nikmati pengalaman dan biar kami uruskan perjalanan anda.',ph:'Cari destinasi, cth. Langkawi atau Bali',pop:'Popular:',n1:'Teroka',n2:'Pakej',n3:'Perjalanan',n4:'Pertanyaan',pl_h:'Rancang laluan',res_h:'Keputusan anda',ex_h:'Teroka dunia',ex_s:'Seret glob, klik penanda, atau rancang laluan dari mana-mana lokasi di peta.',r_from:'Dari',r_to:'Ke',r_go:'Papar laluan',r_pick:'Pilih destinasi',reset:'Set semula',hint:'Seret untuk putar',gfail:'Glob ringkas dipaparkan kerana 3D tidak tersedia pada peranti ini. Carian dan pakej masih berfungsi.',note_r:'Laluan hanyalah gambaran. Jadual penerbangan, syarikat penerbangan dan harga tidak dipaparkan.',pk_h:'Pakej percutian',pk_s:'Pakej contoh untuk draf ini. Destinasi, tarikh dan harga sebenar datang daripada Sani Travel.',j_h:'Satu tempahan, dari mula hingga akhir',j_s:'Kerana kami sebahagian daripada Sani Express, bas anda ke lapangan terbang dan seluruh perjalanan anda dirancang bersama.',s1h:'Beritahu kami ke mana',s1p:'Hantar tarikh, bilangan orang dan bajet anda. Kami balas pada hari yang sama.',s2h:'Kami kira semuanya',s2p:'Penerbangan, hotel, lawatan dan pemindahan bas dalam satu sebut harga yang jelas.',s3h:'Bayar dan berlepas',s3p:'Bayar sekali, terima jadual perjalanan anda, dan temui bas anda di terminal.',q_h:'Minta sebut harga',q_s:'Ini akan membuka WhatsApp dengan butiran anda sudah diisi.',l_n:'Nama anda',l_c:'Nombor telefon',l_d:'Destinasi',l_t1:'Tarikh bertolak',l_t2:'Tarikh pulang',l_p:'Pelancong',l_b:'Bajet (RM)',l_m:'Permintaan tambahan',send:'Hantar melalui WhatsApp',ferr:'Sila isi nama dan destinasi anda.',note:'Draf: gantikan nombor sementara dengan talian WhatsApp sebenar Sani Travel.',foot:'Sani Travel Sdn Bhd, anak syarikat Sani Express \u00b7 Alamat sementara \u00b7 hello@sanitravel.example \u00b7 Konsep draf, bukan laman akhir \u00b7 Gambar destinasi daripada Wikipedia',map:'Glob 3D interaktif destinasi Sani Travel',lang:'Switch to English',title:'Sani Travel \u2014 Dunia sedang menanti'}};
 function splitH1(t){var h=$('h1');h.setAttribute('aria-label',t);h.textContent='';var ws=t.split(' '),n=0;ws.forEach(function(w,wi){var s=el('span','wd');s.setAttribute('aria-hidden','true');w.split('').forEach(function(c){var e=el('span',c==='.'?'ch rd':'ch',c);e.style.setProperty('--i',n++);s.appendChild(e)});h.appendChild(s);if(wi<ws.length-1)h.appendChild(document.createTextNode(' '))})}
 function setLang(l){hideTip();var old=lang;lang=l;var D=I[l];document.documentElement.lang=l;document.title=D.title;
 document.querySelectorAll('[data-i]').forEach(function(e){var k=e.getAttribute('data-i');if(k!=='h1'&&D[k]!=null)e.textContent=D[k]});
